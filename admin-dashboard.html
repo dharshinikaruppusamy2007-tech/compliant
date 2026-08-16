@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Campus Pulse</title>
+    <!-- Modern Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body admin-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header" style="background:#F8FAFC;">
+            <i class="fa-solid fa-users-gear" style="color:#475569;"></i>
+            <span style="color:#1E293B; font-size: 16px;">Admin Portal</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard & Analytics</a></li>
+            <li><a href="#"><i class="fa-solid fa-list"></i> All Complaints</a></li>
+        </ul>
+        <div style="margin-top: auto; padding: 20px; font-size: 11px; color: var(--text-light); text-align: center;">
+            <p style="font-weight:600; color:var(--text-dark); margin-bottom:4px;">Workflow</p>
+            <p>Review &rarr; Assign &rarr; Work &rarr; Resolve &rarr; Monitor Escalations</p>
+        </div>
+    </aside>
+
+    <!-- Main Content wrapper -->
+    <div class="admin-main">
+        <!-- Top Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span>Management Overview</span>
+            </div>
+            <div class="navbar-search"
+                style="display: flex; align-items: center; background: #F1F5F9; padding: 8px 12px; border-radius: 6px; width: 300px;">
+                <i class="fa-solid fa-search" style="color: var(--text-light); margin-right: 8px;"></i>
+                <input type="text" id="adminSearch" placeholder="Search by ID, Title, or Student"
+                    style="border: none; background: transparent; padding: 0; outline: none; width: 100%; font-size:12px;">
+            </div>
+            <div class="navbar-right">
+                <span id="adminName" style="font-size: 13px; font-weight: 500;">Welcome, Admin</span>
+                <div class="profile-icon"
+                    onclick="localStorage.removeItem('campusPulseUser'); window.location.href='index.html'"
+                    title="Logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Admin Dashboard</h2>
+                <p>Prioritize issues based on community support and service level agreements (SLA).</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Active Issues</span>
+                        <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    </div>
+                    <div class="stat-value" id="stat-total">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Pending / Unassigned</span>
+                        <div class="stat-icon" style="color: #854D0E; background-color: #FEF08A;"><i
+                                class="fa-solid fa-clock"></i></div>
+                    </div>
+                    <div class="stat-value" id="stat-pending">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Active / Work In Progress</span>
+                        <div class="stat-icon" style="color: #1E40AF; background-color: #DBEAFE;"><i
+                                class="fa-solid fa-spinner"></i></div>
+                    </div>
+                    <div class="stat-value" id="stat-progress">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Critical / Escalated</span>
+                        <div class="stat-icon" style="color: #991B1B; background-color: #FECACA;"><i
+                                class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="stat-value" id="stat-critical">0</div>
+                </div>
+            </div>
+
+            <div class="form-row" style="gap:24px;">
+                <!-- High Impact List -->
+                <div class="table-card" style="flex:1;">
+                    <div class="table-header">
+                        <h3>🔥 High Impact Issues</h3>
+                    </div>
+                    <div id="highImpactList" style="padding:12px;">
+                        <!-- Injected -->
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-card" style="flex:2;">
+                    <div class="table-header">
+                        <h3>All Complaints</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="adminComplaintsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Issue Profile</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Priority</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows injected by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Complaint Detail Modal (Shared logic from app.js) -->
+    <div class="modal" id="complaintModal">
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3>Complaint Details</h3>
+                <i class="fa-solid fa-times close-modal" id="closeModal"></i>
+            </div>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('campusPulseUser'));
+            if (user) document.getElementById('adminName').textContent = 'Welcome, ' + user.name;
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+
+</html>

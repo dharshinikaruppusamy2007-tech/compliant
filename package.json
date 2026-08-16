@@ -1,0 +1,12 @@
+{
+  "name": "compliant",
+  "version": "1.0.0",
+  "description": "Complaint Management System UI",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx --yes live-server ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

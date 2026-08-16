@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Complaint Management System</title>
+    <!-- Modern Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="icon-container">
+                    <i class="fa-solid fa-comment-dots"></i>
+                </div>
+                <h1>Create Account</h1>
+                <p>Join Complaint Management Portal</p>
+            </div>
+
+            <form id="registrationForm" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    <span class="error-message">Full Name is required</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerNumber">Register Number</label>
+                    <input type="text" id="registerNumber" name="registerNumber"
+                        placeholder="Enter your register number" required>
+                    <span class="error-message">Register Number is required</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="year">Year</label>
+                        <select id="year" name="year" required>
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1">I Year</option>
+                            <option value="2">II Year</option>
+                            <option value="3">III Year</option>
+                            <option value="4">IV Year</option>
+                        </select>
+                        <span class="error-message">Please select a year</span>
+                    </div>
+
+                    <div class="form-group half">
+                        <label for="role">Select Role</label>
+                        <select id="role" name="role" required>
+                            <option value="" disabled selected>Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <span class="error-message">Please select a role</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email ID" required>
+                    <span class="error-message">Please enter a valid email ID</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    <span class="error-message">Password is required (min 6 characters)</span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">CREATE ACCOUNT</button>
+                    <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">BACK TO
+                        LOGIN</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
